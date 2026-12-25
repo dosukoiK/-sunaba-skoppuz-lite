@@ -1,0 +1,36 @@
+html,body{background:#000;width:100vw;height:100vh;margin:0;padding:0;overflow:hidden}body{touch-action:none;overscroll-behavior:none;justify-content:center;align-items:center;display:flex}#app{background:#000;width:100vw;height:100vh;margin:0;padding:0;overflow:hidden}
+/* Phaser sets inline dimensions and margins. Keep its 640x480 drawing buffer. */
+canvas {
+  display: block;
+  position: absolute;
+  inset: 0;
+  margin: auto !important;
+  width: min(100vw, 133.333vh) !important;
+  height: auto !important;
+}
+@media (any-pointer: coarse), (max-width: 900px) {
+  canvas {
+    bottom: 220px;
+    width: min(100vw, (100dvh - 220px) * 4 / 3) !important;
+  }
+  @media (orientation: landscape) {
+    canvas {
+      bottom: 0;
+      width: min(100vw - 320px, 100dvh * 4 / 3) !important;
+    }
+    #mobile-stick-base { left: 6px !important; }
+    #mobile-b-button { right: 30px !important; bottom: 130px !important; }
+    #mobile-a-button { right: 30px !important; bottom: 24px !important; }
+  }
+}
+@media (pointer: fine) and (min-width: 901px) and (hover: hover) {
+  #mobile-dom-controls { display: none; }
+}
+@media (any-pointer: coarse) {
+  #mobile-dom-controls { display: block; }
+}
+@media (orientation: portrait) and (max-width: 375px) {
+  #mobile-stick-base { left: 4px !important; }
+  #mobile-a-button { right: 4px !important; }
+  #mobile-b-button { right: 96px !important; }
+}
